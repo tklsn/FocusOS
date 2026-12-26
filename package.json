@@ -1,8 +1,12 @@
 {
   "name": "@tklsn/FocusOS",
-  "version": "0.1.1-beta.1",
+  "version": "0.1.1-beta.2",
   "private": true,
   "description": "Gerenciador de tarefas offline-first",
+  "homepage": "https://github.com/tklsn/FocusOS#readme",
+  "bugs": "https://github.com/tklsn/FocusOS/issues",
+  "license": "AGPL-3.0-only",
+  "author": "TKLSN",
   "repository": "github:tklsn/FocusOS",
   "type": "module",
   "main": "electron/main.mjs",
@@ -12,6 +16,7 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
+    "test": "node --import tsx --test tests/*.test.ts",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
@@ -21,8 +26,8 @@
     "dev:desktop": "electron . --dev",
     "start:desktop": "nuxt build && electron .",
     "build:desktop": "nuxt build && electron-builder",
-    "release": "changelogen --release --push --no-github",
-    "release:beta": "changelogen --release --prerelease beta --push --no-github"
+    "release": "git switch main && git pull --ff-only --tags && changelogen --release --clean --no-github && git push --atomic origin main \"v$(node -p \"require('./package.json').version\")\"",
+    "release:beta": "git switch main && git pull --ff-only --tags && changelogen --release --prerelease beta --clean --no-github && git push --atomic origin main \"v$(node -p \"require('./package.json').version\")\""
   },
   "dependencies": {
     "electron-updater": "^6.8.11"
