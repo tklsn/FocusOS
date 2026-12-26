@@ -6,6 +6,10 @@ Gerenciador de tarefas feito sob medida para quem tem TDAH ou dificuldade de man
 
 > O FocusOS é uma ferramenta de apoio, não um tratamento. Ele não substitui acompanhamento profissional.
 
+> **In English:** FocusOS is an offline-first desktop task manager for people with ADHD or anyone who struggles to stay focused. It shows one next action at a time and never punishes delays. The app and its docs are in Brazilian Portuguese.
+
+Os instaladores para macOS, Windows e Linux ficam na [página de releases](https://github.com/tklsn/FocusOS/releases). Por enquanto, só há versões beta.
+
 ## Para quem é
 
 O ponto de partida do projeto é o TDAH, e é dele que vem a maior parte da pesquisa citada abaixo. Mas as mesmas dificuldades aparecem em outras situações, com ou sem diagnóstico:
@@ -183,20 +187,21 @@ pnpm dev         # servidor de desenvolvimento em http://localhost:3000
 pnpm dev:desktop # janela desktop (Electron) usando o mesmo servidor de desenvolvimento
 pnpm build       # build de produção
 pnpm build:desktop # instalador do sistema atual em dist/ (macOS, Windows ou Linux)
+pnpm test        # testes
 pnpm lint        # oxlint
 pnpm fmt         # oxfmt
 ```
 
 ### Lançar uma versão
 
-Na `main`, com a árvore limpa:
+Só para quem administra o repositório. O merge de um PR não publica nada. Com a árvore limpa:
 
 ```bash
 pnpm release       # versão estável
 pnpm release:beta  # pré-release (ex.: 0.1.1-beta.0)
 ```
 
-O [changelogen](https://github.com/unjs/changelogen) lê os Conventional Commits desde a última tag, sobe o `version`, escreve o `CHANGELOG.md`, faz o commit `chore(release): vX.Y.Z`, cria a tag e dá push. Só `feat`, `fix`, `perf`, `refactor` e `build` entram no changelog (configurado no campo `changelog` do `package.json`). Enquanto a versão for `0.x`, `feat` sobe o patch e uma quebra (`!`) sobe o minor. Para forçar: `pnpm release --minor` ou `pnpm release -r 0.3.0`.
+O [changelogen](https://github.com/unjs/changelogen) lê os Conventional Commits desde a última tag, sobe o `version`, escreve o `CHANGELOG.md`, faz o commit `chore(release): vX.Y.Z`, cria a tag e dá push dos dois juntos. O comando troca para a `main` e a atualiza antes. Só `feat`, `fix`, `perf`, `refactor` e `build` entram no changelog (configurado no campo `changelog` do `package.json`). Enquanto a versão for `0.x`, `feat` sobe o patch e uma quebra (`!`) sobe o minor. Para forçar: `pnpm release --minor` ou `pnpm release -r 0.3.0`.
 
 A seção da versão no `CHANGELOG.md` vira as notas da release no GitHub.
 
@@ -210,3 +215,11 @@ Antes de aplicar migrations pendentes, o app copia o banco para `focusos.db.<dat
 - **Tickets** (fatias verticais, numerados em ordem de dependência): [`.scratch/focusos/issues/`](.scratch/focusos/issues/)
 - **Sprints:** [`.scratch/focusos/sprints/`](.scratch/focusos/sprints/)
 - **Fluxo com agentes** (papéis, ciclo dos tickets, code review): [`docs/agents/workflow.md`](docs/agents/workflow.md)
+
+## Contribuir
+
+Veja o [CONTRIBUTING.md](CONTRIBUTING.md). Para relatar uma falha de segurança, siga o [SECURITY.md](SECURITY.md).
+
+## Licença
+
+[AGPL-3.0](LICENSE). Você pode usar, estudar, modificar e distribuir o FocusOS. Quem distribuir uma versão modificada, ou oferecê-la pela rede, precisa disponibilizar o código dela sob a mesma licença. O projeto é mantido pela TKLSN (The Koala Solution).

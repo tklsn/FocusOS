@@ -1,0 +1,32 @@
+name: Bug
+description: Algo não funciona como deveria / Something is not working
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Escreva em português ou inglês. / Portuguese or English are both fine.
+
+        **Não cole chaves, senhas nem tarefas pessoais.** Confira também as capturas de tela.
+
+        Falha de segurança? [Relate em privado](https://github.com/tklsn/FocusOS/security/advisories/new).
+  - type: input
+    id: version
+    attributes:
+      label: Versão do FocusOS e sistema
+      placeholder: 0.1.1-beta.2, macOS 15
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para reproduzir
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: O que você esperava e o que aconteceu
+      description: Inclua a mensagem de erro, se houver.
+    validations:
+      required: true
