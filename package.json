@@ -26,8 +26,8 @@
     "dev:desktop": "electron . --dev",
     "start:desktop": "nuxt build && electron .",
     "build:desktop": "nuxt build && electron-builder",
-    "release": "git switch main && git pull --ff-only --tags && changelogen --release --clean --no-github && git push --atomic origin main \"v$(node -p \"require('./package.json').version\")\"",
-    "release:beta": "git switch main && git pull --ff-only --tags && changelogen --release --prerelease beta --clean --no-github && git push --atomic origin main \"v$(node -p \"require('./package.json').version\")\""
+    "release": "git switch main && git pull --ff-only --tags && changelogen --release --clean --no-github --hideAuthorEmail && git push --atomic origin main \"v$(node -p \"require('./package.json').version\")\"",
+    "release:beta": "git switch main && git pull --ff-only --tags && changelogen --release --prerelease beta --clean --no-github --hideAuthorEmail && git push --atomic origin main \"v$(node -p \"require('./package.json').version\")\""
   },
   "dependencies": {
     "electron-updater": "^6.8.11"
